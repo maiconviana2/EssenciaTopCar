@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essência Top Car — Estética Automotiva de Alto Padrão | Betim, MG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#07070a;
+    --black-soft:#0c0d10;
+    --black-elev:#111216;
+    --hairline:rgba(232,224,206,.10);
+    --hairline-strong:rgba(232,224,206,.22);
+    --ivory:#f3efe6;
+    --muted:#9a9488;
+    --muted-dim:#6c675e;
+    --gold:#cda86a;
+    --gold-bright:#ecd8a8;
+    --gold-deep:#7c6537;
+    --ice:#dfeae8;
+    --radius:4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--black);
+    color:var(--ivory);
+    font-family:'Inter', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  /* fine grain overlay for a "piano gloss" surface feel */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:2;pointer-events:none;
+    opacity:.035;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  em{font-style:italic;color:var(--gold);font-weight:500;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .caps{text-transform:uppercase;letter-spacing:.14em;}
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:3;}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:3px;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(7,7,10,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;max-width:1140px;margin:0 auto;}
+  .brand{display:flex;flex-direction:column;line-height:1;}
+  .brand .b1{font-family:'Fraunces';font-weight:500;font-size:21px;letter-spacing:.01em;}
+  .brand .b1 span{color:var(--gold);font-style:italic;}
+  .brand .b2{font-family:'IBM Plex Mono';font-size:9.5px;letter-spacing:.22em;color:var(--muted-dim);margin-top:4px;}
+  nav.links{display:flex;gap:34px;font-size:13px;}
+  nav.links a{text-decoration:none;color:var(--muted);transition:color .2s;letter-spacing:.03em;}
+  nav.links a:hover{color:var(--gold-bright);}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .phone-desktop{font-family:'IBM Plex Mono';font-size:12px;color:var(--muted);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:2px;
+    font-size:12.5px;font-weight:600;text-decoration:none;
+    letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid transparent;cursor:pointer;
+    transition:all .25s ease;white-space:nowrap;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#171208;}
+  .btn-gold:hover{box-shadow:0 0 0 1px var(--gold),0 8px 24px -8px rgba(205,168,106,.5);transform:translateY(-1px);}
+  .btn-outline{border-color:var(--hairline-strong);color:var(--ivory);background:transparent;}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold-bright);}
+  .menu-btn{display:none;background:none;border:1px solid var(--hairline-strong);color:var(--ivory);border-radius:2px;padding:9px 11px;}
+  .mobile-panel{display:none;flex-direction:column;gap:2px;padding:8px 24px 20px;border-bottom:1px solid var(--hairline);}
+  .mobile-panel.open{display:flex;}
+  .mobile-panel a{padding:12px 0;color:var(--muted);text-decoration:none;font-size:14px;border-bottom:1px solid var(--hairline);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:90px 0 100px;position:relative;overflow:hidden;
+    border-bottom:1px solid var(--hairline);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:radial-gradient(ellipse 800px 420px at 12% -10%, rgba(205,168,106,.10), transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.2em;
+    color:var(--gold);margin-bottom:26px;
+  }
+  .eyebrow .line{width:28px;height:1px;background:var(--gold-deep);}
+  h1.headline{font-size:clamp(38px,5.4vw,60px);line-height:1.08;font-weight:400;}
+  .sub{margin-top:24px;font-size:17px;color:var(--muted);max-width:46ch;font-weight:400;}
+  .hero-cta{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+  .rating-row{display:flex;align-items:center;gap:16px;margin-top:44px;padding-top:28px;border-top:1px solid var(--hairline);}
+  .stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+  .rating-text{font-size:13px;color:var(--muted);}
+  .rating-text b{color:var(--ivory);font-weight:600;}
+
+  /* hero signature: piano-black coated panel with droplets */
+  .panel{
+    position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:6px;
+    background:linear-gradient(150deg,#1b1c20 0%,#0a0a0c 45%,#141518 60%,#050506 100%);
+    border:1px solid var(--hairline-strong);
+    box-shadow:0 40px 80px -30px rgba(0,0,0,.8);
+  }
+  .sheen{
+    position:absolute;inset:-45%;
+    background:linear-gradient(112deg,transparent 42%,rgba(232,224,206,.09) 49%,rgba(232,224,206,.02) 55%,transparent 63%);
+    animation:sweep 9s ease-in-out infinite;
+  }
+  @keyframes sweep{0%,100%{transform:translateX(-6%) translateY(-3%);}50%{transform:translateX(6%) translateY(3%);}}
+  .drop{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #fff, rgba(223,234,232,.4) 38%, rgba(10,10,12,.2) 72%);
+    box-shadow:0 6px 12px rgba(0,0,0,.45);
+    animation:slide 7s ease-in infinite;
+  }
+  .drop::after{content:"";position:absolute;left:50%;top:-150%;width:1.5px;height:130%;background:linear-gradient(to bottom,transparent,rgba(223,234,232,.22));transform:translateX(-50%);}
+  @keyframes slide{0%{transform:translateY(0);opacity:0;}8%{opacity:1;}85%{opacity:1;}100%{transform:translateY(230px) translateX(6px);opacity:0;}}
+  .d1{width:14px;height:14px;top:12%;left:20%;animation-delay:.3s;}
+  .d2{width:8px;height:8px;top:8%;left:52%;animation-delay:2s;}
+  .d3{width:17px;height:17px;top:20%;left:70%;animation-delay:3.6s;}
+  .d4{width:10px;height:10px;top:6%;left:36%;animation-delay:5s;}
+  .panel-caption{position:absolute;left:20px;bottom:20px;right:20px;font-family:'IBM Plex Mono';font-size:10px;color:var(--muted-dim);letter-spacing:.05em;}
+  .panel-caption b{color:var(--gold);display:block;font-size:10px;letter-spacing:.14em;margin-bottom:3px;}
+
+  @media (prefers-reduced-motion: reduce){.sheen,.drop{animation:none;}}
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:100px 0;position:relative;}
+  section.alt{background:var(--black-soft);border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);}
+  .head-block{max-width:620px;margin-bottom:56px;}
+  .head-block .eyebrow{color:var(--gold);}
+  .head-block h2{font-size:clamp(28px,3.6vw,40px);margin-top:16px;font-weight:400;}
+  .head-block p{color:var(--muted);font-size:15.5px;margin-top:16px;max-width:58ch;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);}
+  .service-card{background:var(--black);padding:36px 30px;transition:background .25s ease;}
+  .service-card:hover{background:var(--black-elev);}
+  .service-card .icon{width:26px;height:26px;color:var(--gold);margin-bottom:22px;}
+  .service-card h3{font-size:19px;font-weight:500;margin-bottom:10px;}
+  .service-card p{font-size:14px;color:var(--muted);margin:0;}
+
+  /* ---------- BEFORE / AFTER ---------- */
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .ba-card{background:var(--black-elev);border:1px solid var(--hairline);border-radius:6px;overflow:hidden;}
+  .ba-label{padding:16px 20px 0;font-size:14px;font-weight:600;color:var(--ivory);}
+  .ba-slider{
+    position:relative;aspect-ratio:4/3;margin:16px 20px 20px;border-radius:3px;overflow:hidden;
+    cursor:ew-resize;user-select:none;border:1px solid var(--hairline);
+  }
+  .ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background-size:cover;background-position:center;}
+  .ba-before{
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px),
+      linear-gradient(160deg,#3a352c,#1c1a16 55%,#100f0d);
+  }
+  .ba-after{
+    background:
+      linear-gradient(120deg, rgba(232,224,206,.12) 0%, transparent 30%),
+      linear-gradient(160deg,#232323,#0a0a0a 55%,#000);
+    clip-path:inset(0 50% 0 0);
+  }
+  .ba-tag{
+    position:absolute;bottom:12px;font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.14em;
+    padding:5px 10px;border-radius:2px;background:rgba(7,7,10,.55);backdrop-filter:blur(4px);
+  }
+  .ba-tag.before{left:12px;color:var(--muted);}
+  .ba-tag.after{right:12px;color:var(--gold-bright);}
+  .ba-watermark{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono';font-size:10px;letter-spacing:.12em;color:rgba(243,239,230,.28);
+    text-align:center;padding:0 20%;transform:rotate(-8deg);pointer-events:none;
+  }
+  .ba-handle{
+    position:absolute;top:0;bottom:0;left:50%;width:0;
+    transform:translateX(-50%);z-index:5;
+  }
+  .ba-handle::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--gold-bright);transform:translateX(-50%);box-shadow:0 0 8px rgba(236,216,168,.6);}
+  .ba-grip{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:40px;height:40px;border-radius:50%;background:var(--gold-bright);
+    display:flex;align-items:center;justify-content:center;gap:3px;
+    box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none;
+  }
+  .ba-grip svg{width:11px;height:11px;color:#171208;}
+  .ba-hint{padding:0 20px 18px;font-size:11.5px;color:var(--muted-dim);font-family:'IBM Plex Mono';letter-spacing:.05em;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center;}
+  .about-frame{
+    aspect-ratio:1/1;border-radius:6px;border:1px solid var(--hairline-strong);
+    background:radial-gradient(circle at 30% 25%, #17181c, var(--black) 70%);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .about-frame .ring{position:absolute;width:72%;height:72%;border-radius:50%;border:1px solid var(--gold-deep);}
+  .about-frame .initials{font-family:'Fraunces';font-style:italic;font-weight:500;font-size:88px;color:var(--gold);}
+  .about-copy p{color:var(--muted);font-size:15.5px;margin-top:18px;max-width:56ch;}
+  .about-copy .name-tag{display:inline-block;font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold-deep);padding:6px 14px;border-radius:2px;margin-bottom:20px;}
+  .stat-row{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--hairline);}
+  .stat b{display:block;font-family:'Fraunces';font-weight:500;font-size:34px;color:var(--gold);}
+  .stat span{font-size:10.5px;color:var(--muted-dim);font-family:'IBM Plex Mono';letter-spacing:.1em;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-top{display:flex;align-items:center;gap:22px;margin-bottom:44px;flex-wrap:wrap;}
+  .score-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:92px;height:92px;border:1px solid var(--gold-deep);border-radius:6px;}
+  .score-badge b{font-family:'Fraunces';font-weight:500;font-size:32px;color:var(--gold);}
+  .score-badge span{font-size:9.5px;color:var(--muted-dim);font-family:'IBM Plex Mono';letter-spacing:.1em;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hairline);border:1px solid var(--hairline);}
+  .review-card{background:var(--black);padding:28px;}
+  .review-card .stars{font-size:12px;margin-bottom:14px;}
+  .review-card p{font-size:15px;color:var(--ivory);margin:0 0 16px;font-family:'Fraunces';font-weight:400;font-style:italic;line-height:1.5;}
+  .review-card .who{font-size:11px;color:var(--muted-dim);font-family:'IBM Plex Mono';letter-spacing:.05em;}
+
+  /* ---------- LOCATION ---------- */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;}
+  .loc-card{background:var(--black-elev);border:1px solid var(--hairline);border-radius:6px;padding:32px;}
+  .loc-card h3{font-family:'IBM Plex Mono';font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--muted-dim);margin-bottom:16px;}
+  .addr{font-size:18px;margin-bottom:24px;font-family:'Fraunces';font-weight:400;}
+  .hours-table{width:100%;border-collapse:collapse;font-size:14px;}
+  .hours-table td{padding:9px 0;border-bottom:1px solid var(--hairline);color:var(--muted);}
+  .hours-table td:last-child{text-align:right;font-family:'IBM Plex Mono';color:var(--ivory);}
+  .hours-table tr:last-child td{border-bottom:none;}
+  .map-embed{border-radius:6px;overflow:hidden;border:1px solid var(--hairline);height:100%;min-height:340px;filter:grayscale(1) invert(.92) contrast(.92);}
+  .map-embed iframe{width:100%;height:100%;border:0;}
+
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{padding:80px 0;text-align:center;}
+  .cta-strip h2{font-size:clamp(28px,4vw,42px);margin-bottom:20px;}
+  .cta-strip p{color:var(--muted);margin-bottom:32px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--hairline);padding:36px 0;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--muted);}
+  .foot-note{font-size:11.5px;color:var(--muted-dim);margin-top:14px;max-width:74ch;line-height:1.6;}
+
+  @media (max-width:860px){
+    nav.links,.phone-desktop{display:none;}
+    .menu-btn{display:inline-flex;}
+    .hero-grid,.about-grid,.loc-grid{grid-template-columns:1fr;}
+    .services-grid,.ba-grid{grid-template-columns:1fr;}
+    .reviews-grid{grid-template-columns:1fr;}
+    .panel{order:-1;max-width:380px;margin:0 auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <span class="b1">Essência <span>Top Car</span></span>
+      <span class="b2">ESTÉTICA AUTOMOTIVA · BETIM MG</span>
+    </div>
+    <nav class="links">
+      <a href="#servicos">Serviços</a>
+      <a href="#antes-depois">Antes &amp; Depois</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="phone-desktop mono">(31) 99592-8427</span>
+      <a class="btn btn-gold" href="https://wa.me/5531995928427?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20servi%C3%A7o." target="_blank" rel="noopener">WhatsApp</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#servicos">Serviços</a>
+    <a href="#antes-depois">Antes &amp; Depois</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#localizacao">Localização</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="line"></span>ESTÉTICA AUTOMOTIVA · ALTO PADRÃO</div>
+      <h1 class="headline">Seu carro, na sua<br><em>melhor versão</em>.</h1>
+      <p class="sub">Lavagem detalhada, polimento técnico e vitrificação — para quem trata o carro, ou a moto, como deveria ser tratado.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="https://wa.me/5531995928427?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20servi%C3%A7o." target="_blank" rel="noopener">Agendar no WhatsApp</a>
+        <a class="btn btn-outline" href="#antes-depois">Ver antes e depois</a>
+      </div>
+      <div class="rating-row">
+        <span class="stars">★★★★★</span>
+        <span class="rating-text"><b>5.0</b> de 25 avaliações no Google</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="sheen"></div>
+      <div class="drop d1"></div>
+      <div class="drop d2"></div>
+      <div class="drop d3"></div>
+      <div class="drop d4"></div>
+      <div class="panel-caption"><b>EFEITO HIDROFÓBICO</b>simulação — vitrificação cerâmica</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow"><span class="line"></span>O QUE FAZEMOS</div>
+      <h2>Serviços</h2>
+      <p>Cada veículo sai daqui com o mesmo cuidado — carro de passeio, carro de trabalho ou moto.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 14c0-4 2-8 8-8s8 4 8 8"/><path d="M2 14h20"/><path d="M6 18h12"/></svg>
+        <h3>Lavagem Detalhada</h3>
+        <p>Externa e interna, com produtos técnicos e processo que respeita a pintura.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+        <h3>Polimento Técnico</h3>
+        <p>Correção de riscos e opacidade, devolvendo profundidade e brilho original.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z"/></svg>
+        <h3>Vitrificação / Coating</h3>
+        <p>Proteção cerâmica de longa duração — a água escorrega, o brilho dura mais.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 9V7a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        <h3>Higienização Interna</h3>
+        <p>Bancos, forração e plásticos limpos de verdade, sem cheiro de uso.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h4l2 4h3M10 9H8"/></svg>
+        <h3>Estética para Motos</h3>
+        <p>O mesmo padrão do carro, ajustado aos detalhes e materiais da moto.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2v6M12 22v-6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg>
+        <h3>Enceramento</h3>
+        <p>Brilho rápido e proteção para o dia a dia, entre uma vitrificação e outra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="antes-depois">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow"><span class="line"></span>TRANSFORMAÇÃO REAL</div>
+      <h2>Antes &amp; Depois</h2>
+      <p>Arraste a linha para comparar. <strong style="color:var(--gold-bright)">As imagens abaixo são placeholders</strong> — assim que vocês me passarem as fotos reais, eu troco e o efeito continua funcionando do mesmo jeito.</p>
+    </div>
+    <div class="ba-grid">
+
+      <div class="ba-card">
+        <div class="ba-label">Lavagem Detalhada</div>
+        <div class="ba-slider" data-ba>
+          <img class="ba-img ba-before" src="fotos/depois-lavagem.PNG" alt="Antes - Lavagem Detalhada" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27300%27%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%230c0d10%27/%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2747%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2713%27%20letter-spacing%3D%272%27%20text-anchor%3D%27middle%27%3ESEM%20FOTO%3C/text%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2758%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%3EANTES%20-%20Lavagem%20Detalhada%3C/text%3E%0A%3C/svg%3E'">
+          <img class="ba-img ba-after" data-ba-after src="fotos/antes-lavagem.PNG" alt="Depois - Lavagem Detalhada" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27300%27%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%230c0d10%27/%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2747%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2713%27%20letter-spacing%3D%272%27%20text-anchor%3D%27middle%27%3ESEM%20FOTO%3C/text%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2758%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%3EDEPOIS%20-%20Lavagem%20Detalhada%3C/text%3E%0A%3C/svg%3E'">
+          <span class="ba-tag before">ANTES</span>
+          <span class="ba-tag after">DEPOIS</span>
+          <div class="ba-handle" data-ba-handle>
+            <div class="ba-grip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="ba-hint">← ARRASTE PARA COMPARAR →</div>
+      </div>
+
+      <div class="ba-card">
+        <div class="ba-label">Polimento Técnico</div>
+        <div class="ba-slider" data-ba>
+          <img class="ba-img ba-before" src="fotos/antes-polimento.jpg" alt="Antes - Polimento Técnico" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27300%27%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%230c0d10%27/%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2747%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2713%27%20letter-spacing%3D%272%27%20text-anchor%3D%27middle%27%3ESEM%20FOTO%3C/text%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2758%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%3EANTES%20-%20Polimento%20T%C3%A9cnico%3C/text%3E%0A%3C/svg%3E'">
+          <img class="ba-img ba-after" data-ba-after src="fotos/depois-polimento.jpg" alt="Depois - Polimento Técnico" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27300%27%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%230c0d10%27/%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2747%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2713%27%20letter-spacing%3D%272%27%20text-anchor%3D%27middle%27%3ESEM%20FOTO%3C/text%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2758%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%3EDEPOIS%20-%20Polimento%20T%C3%A9cnico%3C/text%3E%0A%3C/svg%3E'">
+          <span class="ba-tag before">ANTES</span>
+          <span class="ba-tag after">DEPOIS</span>
+          <div class="ba-handle" data-ba-handle>
+            <div class="ba-grip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="ba-hint">← ARRASTE PARA COMPARAR →</div>
+      </div>
+
+      <div class="ba-card">
+        <div class="ba-label">Vitrificação</div>
+        <div class="ba-slider" data-ba>
+          <img class="ba-img ba-before" src="fotos/antes-vitrificacao.jpg" alt="Antes - Vitrificação" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27300%27%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%230c0d10%27/%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2747%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2713%27%20letter-spacing%3D%272%27%20text-anchor%3D%27middle%27%3ESEM%20FOTO%3C/text%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2758%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%3EANTES%20-%20Vitrifica%C3%A7%C3%A3o%3C/text%3E%0A%3C/svg%3E'">
+          <img class="ba-img ba-after" data-ba-after src="fotos/depois-vitrificacao.jpg" alt="Depois - Vitrificação" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27300%27%3E%0A%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20fill%3D%27%230c0d10%27/%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2747%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2713%27%20letter-spacing%3D%272%27%20text-anchor%3D%27middle%27%3ESEM%20FOTO%3C/text%3E%0A%3Ctext%20x%3D%2750%25%27%20y%3D%2758%25%27%20fill%3D%27%236c675e%27%20font-family%3D%27monospace%27%20font-size%3D%2710%27%20text-anchor%3D%27middle%27%3EDEPOIS%20-%20Vitrifica%C3%A7%C3%A3o%3C/text%3E%0A%3C/svg%3E'">
+          <span class="ba-tag before">ANTES</span>
+          <span class="ba-tag after">DEPOIS</span>
+          <div class="ba-handle" data-ba-handle>
+            <div class="ba-grip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="ba-hint">← ARRASTE PARA COMPARAR →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about-grid">
+    <div class="about-frame">
+      <div class="ring"></div>
+      <span class="initials">D&amp;C</span>
+    </div>
+    <div class="about-copy">
+      <span class="name-tag mono">DIEGO &amp; CAROL</span>
+      <h2 style="font-size:clamp(26px,3.6vw,38px);">Um negócio de casal, tocado no detalhe.</h2>
+      <p>A Essência Top Car funciona no Jardim Alterosas, em Betim, e é conduzida por Diego e Carol — os dois aparecem, nome a nome, nos comentários dos próprios clientes como o motivo pra voltar. Não é lava-rápido de grande volume: é atenção a cada carro, cada moto, cada detalhe combinado.</p>
+      <p>O nome não é acaso. A proposta é tratar o carro como algo que reflete quem cuida dele — daí "essência".</p>
+      <div class="stat-row">
+        <div class="stat"><b>5.0</b><span>NOTA GOOGLE</span></div>
+        <div class="stat"><b>25</b><span>AVALIAÇÕES</span></div>
+        <div class="stat"><b>2</b><span>ESPECIALISTAS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="avaliacoes">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow"><span class="line"></span>QUEM JÁ PASSOU POR AQUI</div>
+      <h2>Avaliações</h2>
+      <p>Comentários reais de clientes no Google, adaptados aqui em resumo.</p>
+    </div>
+    <div class="reviews-top">
+      <div class="score-badge"><b>5.0</b><span>★ GOOGLE</span></div>
+      <div class="rating-text" style="font-size:14px;">Baseado em <b>25 avaliações</b> públicas no Google Maps.</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Levou a moto para um cuidado completo e saiu impressionado com o zelo em cada detalhe."</p>
+        <div class="who">CLIENTE GOOGLE · SERVIÇO EM MOTO</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Destaca o atendimento atencioso de Diego e Carol e recomenda sempre que pode."</p>
+        <div class="who">CLIENTE GOOGLE · SERVIÇO EM CARRO</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Leva carro e moto para manutenção estética, elogia o profissionalismo da equipe."</p>
+        <div class="who">CLIENTE GOOGLE · CLIENTE RECORRENTE</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Parabeniza o casal pelo resultado impecável e pela disposição em resolver qualquer detalhe."</p>
+        <div class="who">CLIENTE GOOGLE · SERVIÇO EM CARRO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="localizacao">
+  <div class="wrap">
+    <div class="head-block">
+      <div class="eyebrow"><span class="line"></span>ONDE ESTAMOS</div>
+      <h2>Localização</h2>
+      <p>Jardim Alterosas, Betim — MG.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <h3>ENDEREÇO</h3>
+        <div class="addr">Rua Pedra Azul, 83<br>Jardim Alterosas · Betim - MG, 32670-655</div>
+        <table class="hours-table">
+          <tr><td>Segunda a sexta</td><td>08:30 – 18:00</td></tr>
+          <tr><td>Sábado</td><td>08:30 – 17:00</td></tr>
+          <tr><td>Domingo</td><td>Fechado</td></tr>
+        </table>
+        <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-gold" href="https://wa.me/5531995928427?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20servi%C3%A7o." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=-19.9550728,-44.1636409" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://maps.google.com/maps?q=-19.9550728,-44.1636409(Ess%C3%AAncia%20Top%20Car)&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa - Essência Top Car"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap">
+    <h2>Bora marcar um horário?</h2>
+    <p>Responde rápido pelo WhatsApp — carro ou moto, é só chamar.</p>
+    <a class="btn btn-gold" href="https://wa.me/5531995928427?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20queria%20agendar%20um%20servi%C3%A7o." target="_blank" rel="noopener">Agendar no WhatsApp — (31) 99592-8427</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span>© 2026 Essência Top Car — Estética Automotiva</span>
+      <span class="mono">Rua Pedra Azul, 83 · Betim, MG</span>
+    </div>
+    <p class="foot-note">Site demonstrativo criado a partir do perfil público do Google Maps do estabelecimento (nome, endereço, telefone, horário e nota de 5.0 com 25 avaliações são reais). Lista de serviços é sugestão típica do segmento. As imagens do bloco "Antes &amp; Depois" são placeholders ilustrativos — substitua pelas fotos reais do trabalho antes de publicar.</p>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  document.getElementById('menuBtn').addEventListener('click', function(){
+    document.getElementById('mobilePanel').classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-panel a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('mobilePanel').classList.remove('open'); });
+  });
+
+  // before/after drag sliders
+  document.querySelectorAll('[data-ba]').forEach(function(container){
+    var after = container.querySelector('[data-ba-after]');
+    var handle = container.querySelector('[data-ba-handle]');
+    var dragging = false;
+
+    function setPct(clientX){
+      var rect = container.getBoundingClientRect();
+      var pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(0, Math.min(100, pct));
+      after.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      handle.style.left = pct + '%';
+    }
+
+    // init at 50%
+    setPct(container.getBoundingClientRect().left + container.getBoundingClientRect().width / 2);
+
+    container.addEventListener('pointerdown', function(e){
+      dragging = true;
+      container.setPointerCapture(e.pointerId);
+      setPct(e.clientX);
+    });
+    container.addEventListener('pointermove', function(e){
+      if(!dragging) return;
+      setPct(e.clientX);
+    });
+    container.addEventListener('pointerup', function(){ dragging = false; });
+    container.addEventListener('pointercancel', function(){ dragging = false; });
+
+    // keyboard support
+    container.setAttribute('tabindex', '0');
+    container.addEventListener('keydown', function(e){
+      var rect = container.getBoundingClientRect();
+      var current = parseFloat(handle.style.left) || 50;
+      if(e.key === 'ArrowLeft'){ setPct(rect.left + rect.width * Math.max(0, current - 5) / 100); }
+      if(e.key === 'ArrowRight'){ setPct(rect.left + rect.width * Math.min(100, current + 5) / 100); }
+    });
+  });
+</script>
+
+</body>
+</html>
